@@ -114,7 +114,7 @@ Future updates will automatically edit that message
 
 ---
 
-## Configuration ##
+# Configuration #
 Example default configuration:
 ```YAML
 discord:
@@ -143,7 +143,7 @@ Default: 1440 minutes (once per day).
 
 ---
 
-## How the Plugin Determines Activity ##
+# How the Plugin Determines Activity #
 
 The plugin reads each player's ****last login timestamp**** stored by the server.
 Players are classified as:
@@ -154,14 +154,14 @@ Players are classified as:
 
 ---
 
-## Permissions ##
+# Permissions #
 
 This plugin ****does not require any special permissions****.
 It automatically monitors player activity and posts updates to Discord.
 
 ---
 
-## Example Use Cases ##
+# Example Use Cases #
 
 Server administrators use this plugin to:
 * Monitor player engagement
@@ -172,6 +172,6 @@ Server administrators use this plugin to:
 
 ---
 
-## Summary ##
+# Summary #
 
 Minecraft Discord Activity Tracker provides an automated way to keep your Discord community informed about server activity. By categorizing players as active or inactive and posting updates automatically, it helps server owners manage their communities more effectively while keeping everything organized in a single Discord message.
