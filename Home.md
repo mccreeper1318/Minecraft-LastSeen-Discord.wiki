@@ -25,12 +25,18 @@ All usernames are automatically sorted alphabetically before being posted to Dis
 ## Automatic Discord Updates
 The plugin posts the activity report to Discord using a webhook and updates the same message automatically.
 
+> The plugin will automatically create new and delete old messages as needed to fit all of the player names on the server.
+
 The update system:
-- Creates the message on first run
-- Saves the message ID
-- Edits the same message on future updates
+- Creates the message(s) on first run
+- Saves the message ID(s)
+- Edits the same message(s) on future updates
 
 This prevents spam in your Discord channel and keeps all information in one place.
+
+## Multi-Message Support for Large Servers
+If your report is too long for a single Discord message, the plugin automatically splits it into multiple messages.
+This avoids "list truncated due to length" issues and ensures all tracked players can be shown.
 
 ## Daily Automatic Updates
 By default, the plugin refreshes the activity list **once per day**. This ensures the information remains accurate without sending excessive updates.
@@ -95,6 +101,7 @@ Open the generated configuration file:
 
 Paste your Discord webhook URL:
 
+Legacy (older than v.1.0.0):
 ```yaml
 discord:
   webhook-url: "PASTE_WEBHOOK_URL_HERE"
@@ -104,6 +111,28 @@ discord:
 ```
 
 Leave `message-id` empty the first time the plugin runs. The plugin will automatically fill this value after creating the first Discord message.
+
+> If your server is running version 1.0.0 or newer it will support multi-message ID storage and will use a list of IDs instead of a single `message-id`.
+
+Version 1.0.0 or newer:
+```yaml
+discord:
+  webhook-url: "PUT_DISCORD_WEBHOOK_URL_HERE"
+  # Leave this list empty on first run. The plugin will create as many webhook
+  # messages as needed to fit the player list and save all message IDs.
+  # On future updates, IDs are patched in order, extra IDs are created when needed,
+  # and stale IDs are deleted when fewer chunks are required.
+  # Backward compatibility: if legacy `message-id` is present, it is migrated into
+  # this list on the first sync.
+  message-ids: []
+  # Legacy single-message setting retained for backward compatibility migration.
+  # New installs should leave this blank and use `message-ids` above.
+  message-id: ""
+  # Optional heading shown above the player list.
+  header: "**Server Activity Status**"
+  # If true, the plugin appends the last login date to each line.
+  include-last-login-date: false
+```
 
 ## 4. Restart the Server ##
 Restart your Minecraft server to apply the configuration.
